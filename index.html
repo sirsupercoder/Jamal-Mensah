@@ -39,7 +39,6 @@
       line-height: 1.6;
     }
 
-    /* Starfield & Shooting Stars Canvas */
     #starfield {
       position: fixed;
       inset: 0;
@@ -175,6 +174,12 @@
       color: #bfdbfe;
     }
 
+    .badge.extra {
+      background: rgba(201, 162, 39, 0.14);
+      border-color: rgba(201, 162, 39, 0.45);
+      color: #fde68a;
+    }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -285,7 +290,7 @@
 
     /* Sections & Cards */
     section.panel-section {
-      margin-top: 48px;
+      margin-top: 52px;
       scroll-margin-top: 90px;
     }
 
@@ -440,6 +445,39 @@
       border-radius: 0 8px 8px 0;
     }
 
+    /* Countdown Timer */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(70px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+      max-width: 460px;
+    }
+
+    .cd-box {
+      background: rgba(6, 9, 24, 0.85);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: var(--mono);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      margin-top: 4px;
+    }
+
     .alert-meet {
       margin-top: 16px;
       padding: 14px 16px;
@@ -474,6 +512,7 @@
     <header>
       <nav class="pill-nav" aria-label="Hoofdnavigatie">
         <button class="active" onclick="scrollToSection('init', this)">INIT</button>
+        <button onclick="scrollToSection('about', this)">ABOUT ME</button>
         <button onclick="scrollToSection('opdrachten', this)">OPDRACHTEN</button>
         <button onclick="scrollToSection('vacatures', this)">VACATURES</button>
         <button onclick="scrollToSection('simulator', this)">GESPREK SIM</button>
@@ -485,7 +524,7 @@
     <section id="init" class="hero">
       <div>
         <div class="status-line">
-          <span>JUNIOR IT SPECIALIST &bull; V1.0.0 &bull; <span class="status-dot"></span> ONLINE</span>
+          <span>JUNIOR IT SPECIALIST &bull; <span class="status-dot"></span> ONLINE</span>
         </div>
 
         <h1 class="hero-title">
@@ -493,15 +532,15 @@
         </h1>
 
         <p class="hero-bio">
-          Junior IT Specialist met een <strong>Google AI Certificate</strong>. Op zoek naar een starterspositie in IT &amp; AI. Ervaren met <strong>JavaScript</strong> en vrijwel alle moderne <strong>AI-platformen</strong>. Volg hier mijn voorbereiding voor het OKOT-motivatiegesprek bij VDAB.
+          Pas afgestudeerd in <strong>Systeem- en Netwerkbeheer</strong> (Thomas More) en klaar voor mijn eerste uitdaging als <strong>Junior IT Specialist</strong>. Leergierig, oplossingsgericht en gedreven om te blijven groeien — ondersteund door een extra behaald <strong>Google AI Certificate</strong> en ruime ervaring met moderne AI-platformen.
         </p>
 
         <div class="skill-badges">
-          <span class="badge">Google AI Certificate</span>
-          <span class="badge">JavaScript (ES6+)</span>
-          <span class="badge">AI Platforms &amp; Prompting</span>
+          <span class="badge">Graduaat Systeem- &amp; Netwerkbeheer</span>
           <span class="badge">Junior IT Specialist</span>
-          <span class="badge">PBA Toegepaste Informatica</span>
+          <span class="badge">Eager to Learn &amp; Grow</span>
+          <span class="badge extra">+ Google AI Certificate (Extra)</span>
+          <span class="badge extra">+ AI Platforms</span>
         </div>
 
         <div class="hero-actions">
@@ -519,10 +558,28 @@
           <div class="holo-initials">JM</div>
           <div class="holo-role">JUNIOR IT SPECIALIST</div>
           <div class="holo-sub">
-            STATUS: KLAAR VOOR STARTERSPOSITIE<br>
-            STACK: JS &bull; AI &bull; IT SUPPORT
+            FRESH GRADUATE &bull; READY TO GROW<br>
+            SYSTEMS &bull; NETWORKS &bull; AI CERTIFIED
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 0: English About Me -->
+    <section id="about" class="panel-section">
+      <div class="section-header">
+        <h2 class="section-title"><span>00 //</span> ABOUT ME (ENGLISH PROFILE)</h2>
+        <span style="font-family: var(--mono); font-size: 0.78rem; color: var(--accent-blue-bright);">CONTINUOUS LEARNER &bull; READY FOR ENTRY-LEVEL IT</span>
+      </div>
+
+      <div class="card">
+        <h3><span>WHO I AM &amp; WHERE I AM HEADED</span></h3>
+        <p style="margin-bottom: 12px;">
+          Hi, I’m <strong>Jamal Mensah</strong> — a recent graduate in <strong>System and Network Administration</strong> (Thomas More) looking to launch my career as a <strong>Junior IT Specialist</strong>. Stepping straight out of school, my biggest strength is a strong hands-on foundation in IT infrastructure combined with an eagerness to learn, adapt, and grow within a real-world IT team.
+        </p>
+        <p>
+          To prove my commitment to continuous self-improvement beyond my core studies, I independently earned a <strong>Google AI Certificate</strong> and gained practical fluency across nearly all modern AI platforms. I bring curiosity, structured troubleshooting, and a growth mindset to every support ticket, server task, and user interaction.
+        </p>
       </div>
     </section>
 
@@ -555,7 +612,7 @@
             <input type="checkbox" onchange="updateProgress()" />
             <div>
               <strong>2. Profiel in klantendossier VDAB volledig aanvullen</strong>
-              <p>Vermeld duidelijk je kwalificaties: <em>Junior IT Specialist</em>, <em>Google AI Certificate</em>, kennis van <em>JavaScript</em> en <em>AI-platformen</em>.</p>
+              <p>Vermeld duidelijk je profiel als pas afgestudeerde in <em>Systeem- en Netwerkbeheer</em>, jouw leergierigheid en jouw extra behaalde <em>Google AI Certificate</em>.</p>
             </div>
           </label>
 
@@ -574,7 +631,7 @@
           <label class="task-item">
             <input type="checkbox" onchange="updateProgress()" />
             <div>
-              <strong>4. Screenshot studiepunten uploaden (PBA Toegepaste Informatica)</strong>
+              <strong>4. Screenshot studiepunten uploaden</strong>
               <p>Via 'Mijn burgerprofiel' &rarr; 'Uw gegevens' &rarr; 'Onderwijs en vorming' (ook bij leeg scherm). Bestandsnaam: <span class="code-tag">OKOT_Studiepunten</span></p>
             </div>
           </label>
@@ -585,27 +642,27 @@
     <!-- Section 2: Vacatures Voorbereiding -->
     <section id="vacatures" class="panel-section">
       <div class="section-header">
-        <h2 class="section-title"><span>02 //</span> VACATURE &amp; BEDRIJFSANALYSE</h2>
+        <h2 class="section-title"><span>02 //</span> VACATURE &amp; BEDRIJFSANALYSE (NA AFSTUDEREN)</h2>
         <span style="font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted);">TIP: ZOEK BEGRIPPEN OP &amp; BEKIJK WEBSITE BEDRIJF</span>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <h3><span>VACATURE 1</span> <span class="code-tag">OKOT_ICT_vac1</span></h3>
-          <p><strong>Focus:</strong> Junior IT Support / Helpdesk Specialist</p>
-          <p style="margin-top: 8px;"><strong>Match met Jamal:</strong> Sterke basis in troubleshooting, gebruik van AI-tools om sneller oplossingen te documenteren en ondersteuning voor eindgebruikers.</p>
+          <p><strong>Focus:</strong> Junior IT Support / Servicedesk Engineer (1e &amp; 2e lijn)</p>
+          <p style="margin-top: 8px;"><strong>Match met Jamal:</strong> Ideale startfunctie na Systeem- en Netwerkbeheer om gebruikers te ondersteunen, hardware/software te beheren en snel praktijkervaring op te bouwen.</p>
         </div>
 
         <div class="card">
           <h3><span>VACATURE 2</span> <span class="code-tag">OKOT_ICT_vac2</span></h3>
-          <p><strong>Focus:</strong> Junior JavaScript / Web &amp; AI Integratie</p>
-          <p style="margin-top: 8px;"><strong>Match met Jamal:</strong> Praktische ervaring met JavaScript, bouwen van webinterfaces en inzetten van bijna alle moderne AI-platformen.</p>
+          <p><strong>Focus:</strong> Junior Systeembeheerder / System Engineer</p>
+          <p style="margin-top: 8px;"><strong>Match met Jamal:</strong> Meehelpen met serverbeheer (Windows/Linux), Microsoft 365, Active Directory en back-ups, ondersteund door sterke motivatie om verder bij te leren.</p>
         </div>
 
         <div class="card">
           <h3><span>VACATURE 3</span> <span class="code-tag">OKOT_ICT_vac3</span></h3>
-          <p><strong>Focus:</strong> Junior ICT &amp; Digitalisering Medewerker</p>
-          <p style="margin-top: 8px;"><strong>Match met Jamal:</strong> Gecertificeerd via Google AI Certificate, leergierig om via PBA Toegepaste Informatica verder door te groeien.</p>
+          <p><strong>Focus:</strong> Junior Netwerk- &amp; Werkplekbeheerder</p>
+          <p style="margin-top: 8px;"><strong>Match met Jamal:</strong> Netwerken, Wi-Fi, firewalls en werkplekken onderhouden, waarbij het extra Google AI Certificate helpt om sneller te analyseren en te documenteren.</p>
         </div>
       </div>
     </section>
@@ -620,25 +677,46 @@
       <div class="card">
         <h3><span>OEFENVRAAG VOOR HET GESPREK MET OONA PRAET (VDAB)</span></h3>
         <div class="sim-box">
-          <div id="simQuestion" class="sim-question">Vraag 1/4: Stel jezelf kort voor als kandidaat voor OKOT ICT.</div>
+          <div id="simQuestion" class="sim-question">Vraag 1/4: Stel jezelf kort voor als pas afgestudeerde kandidaat.</div>
           <div id="simAnswer" class="sim-answer">
-            "Ik ben Jamal Mensah, een gemotiveerde Junior IT Specialist met een Google AI Certificate. Ik werk vlot met JavaScript en heb ruime ervaring met bijna alle huidige AI-platformen. Ik zoek een starterspositie waarin ik mijn technische skills direct kan inzetten en verder kan verdiepen."
+            "Ik ben Jamal Mensah. Ik heb mijn opleiding Systeem- en Netwerkbeheer aan Thomas More afgerond en zoek een starterspositie als Junior IT Specialist waarin ik volop kan bijleren en doorgroeien. Om te tonen dat ik continu wil blijven ontwikkelen, heb ik daarnaast ook mijn Google AI Certificate behaald."
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Comms & Google Meet Check -->
+    <!-- Section 4: Comms, Countdown & Google Meet Check -->
     <section id="comms" class="panel-section">
       <div class="section-header">
-        <h2 class="section-title"><span>04 //</span> COMMS &amp; GOOGLE MEET CHECK</h2>
+        <h2 class="section-title"><span>04 //</span> COMMS &amp; MEETING COUNTDOWN</h2>
+        <span class="deadline-pill">TARGET: WOENSDAG 2/12/2026</span>
       </div>
 
       <div class="card">
-        <h3><span>ONLINE MEETING VOORBEREIDING</span></h3>
-        <p>Het motivatiegesprek gaat door via een <strong>online meeting op Google Meet</strong>.</p>
+        <h3><span>COUNTDOWN NAAR ONLINE MOTIVATIEGESPREK (2/12/2026)</span></h3>
+        <p>Het online motivatiegesprek met <strong>Oona Praet (VDAB)</strong> vindt plaats via <strong>Google Meet</strong>.</p>
+
+        <div class="countdown-grid" aria-label="Aftelklok tot 2 december 2026">
+          <div class="cd-box">
+            <div id="cd-days" class="cd-num">--</div>
+            <div class="cd-label">DAGEN</div>
+          </div>
+          <div class="cd-box">
+            <div id="cd-hours" class="cd-num">--</div>
+            <div class="cd-label">UREN</div>
+          </div>
+          <div class="cd-box">
+            <div id="cd-mins" class="cd-num">--</div>
+            <div class="cd-label">MINUTEN</div>
+          </div>
+          <div class="cd-box">
+            <div id="cd-secs" class="cd-num">--</div>
+            <div class="cd-label">SECONDEN</div>
+          </div>
+        </div>
+
         <div class="alert-meet">
-          &#9888; BELANGRIJK: Voor dit gesprek is een werkende (web)camera en microfoon vereist! Test deze 15 minuten op voorhand.
+          &#9888; BELANGRIJK: Voor dit gesprek is een werkende (web)camera en microfoon vereist! Vergeet ook niet dat alle opdrachten uiterlijk dinsdag 1/12/2026 om 12u 's middags opgeladen moeten zijn.
         </div>
       </div>
     </section>
@@ -676,20 +754,20 @@
     // Interview Simulator Questions
     const qaList = [
       {
-        q: "Vraag 1/4: Stel jezelf kort voor als kandidaat voor OKOT ICT.",
-        a: "\"Ik ben Jamal Mensah, een gemotiveerde Junior IT Specialist met een Google AI Certificate. Ik werk vlot met JavaScript en heb ruime ervaring met bijna alle huidige AI-platformen. Ik zoek een starterspositie waarin ik mijn technische skills direct kan inzetten en verder kan verdiepen.\""
+        q: "Vraag 1/4: Stel jezelf kort voor als pas afgestudeerde kandidaat.",
+        a: "\"Ik ben Jamal Mensah. Ik heb mijn opleiding Systeem- en Netwerkbeheer aan Thomas More afgerond en zoek een starterspositie als Junior IT Specialist waarin ik volop kan bijleren en doorgroeien. Om te tonen dat ik continu wil blijven ontwikkelen, heb ik daarnaast ook mijn Google AI Certificate behaald.\""
       },
       {
-        q: "Vraag 2/4: Wat heb je al zelf gedaan om je voor te bereiden op een IT-job?",
-        a: "\"Ik heb mijn Google AI Certificate behaald, bouw zelf projecten in JavaScript (zoals mijn eigen portfolio op GitHub) en gebruik dagelijks verschillende AI-platformen om sneller code te schrijven, problemen te analyseren en te leren.\""
+        q: "Vraag 2/4: Waarom heb je dat extra Google AI Certificate behaald?",
+        a: "\"In IT staat technologie nooit stil. Met mijn Google AI Certificate en mijn ervaring met moderne AI-platformen wil ik laten zien dat ik niet alleen steun op wat ik op school heb geleerd, maar ook uit eigen initiatief nieuwe kennis opdoe om sneller problemen op te lossen.\""
       },
       {
-        q: "Vraag 3/4: Waarom kies je voor het OKOT-traject / PBA Toegepaste Informatica?",
-        a: "\"Ik wil mijn praktijkervaring in IT en AI combineren met een sterk theoretisch en erkend diploma in Toegepaste Informatica, zodat ik duurzaam kan doorgroeien als IT-specialist.\""
+        q: "Vraag 3/4: Welke job zoek je nu je net van school komt?",
+        a: "\"Ik zoek een instapfunctie in IT Support, systeembeheer of netwerkbeheer waar ik met mijn diploma Systeem- en Netwerkbeheer meteen waarde kan toevoegen, en onder begeleiding van ervaren collega's verder kan groeien.\""
       },
       {
         q: "Vraag 4/4: Wat trok je aan in de 3 vacatures die je hebt opgeladen?",
-        a: "\"Alle drie de vacatures staan open voor een gemotiveerde starter met sterke digitale en analytische vaardigheden. Ik heb de websites van de bedrijven bekeken en zie dat mijn kennis van JavaScript en AI-tools daar meteen meerwaarde biedt.\""
+        a: "\"Alle drie de vacatures sluiten nauw aan bij Systeem- en Netwerkbeheer en staan open voor een gemotiveerde starter. Ik heb de websites van de bedrijven bekeken en de technische termen opgezocht zodat ik goed weet hoe hun IT-omgeving in elkaar zit.\""
       }
     ];
 
@@ -699,6 +777,35 @@
       document.getElementById('simQuestion').textContent = qaList[currentQa].q;
       document.getElementById('simAnswer').textContent = qaList[currentQa].a;
     }
+
+    // Live Countdown to December 2, 2026 (09:00 local time)
+    const meetingTarget = new Date("2026-12-02T09:00:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = meetingTarget - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = "00";
+        document.getElementById('cd-hours').textContent = "00";
+        document.getElementById('cd-mins').textContent = "00";
+        document.getElementById('cd-secs').textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
 
     // Animated Starfield & Shooting Stars Background
     const canvas = document.getElementById('starfield');
