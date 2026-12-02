@@ -415,7 +415,7 @@
 
     .progress-bar-fill {
       height: 100%;
-      width: 0%;
+      width: 100%;
       background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
       transition: width 0.3s ease;
     }
@@ -593,31 +593,31 @@
       <div class="card">
         <h3>
           <span>VOORTGANG KLANTENDOSSIER</span>
-          <span id="progressText" style="color: var(--accent-green);">0% VOLTOOID</span>
+          <span id="progressText" style="color: var(--accent-green);">100% VOLTOOID</span>
         </h3>
         <div class="progress-bar-wrap">
           <div id="progressBar" class="progress-bar-fill"></div>
         </div>
 
         <div class="task-list">
-          <label class="task-item">
-            <input type="checkbox" onchange="updateProgress()" />
+          <label class="task-item done">
+            <input type="checkbox" checked onchange="updateProgress()" />
             <div>
               <strong>1. CV (PDF) uploaden naar VDAB-account</strong>
               <p>Ga naar 'Documenten' &rarr; 'Voeg document toe' &rarr; kies voor <em>'Delen met VDAB'</em>. Exacte bestandsnaam: <span class="code-tag">OKOT_ICT_CV</span></p>
             </div>
           </label>
 
-          <label class="task-item">
-            <input type="checkbox" onchange="updateProgress()" />
+          <label class="task-item done">
+            <input type="checkbox" checked onchange="updateProgress()" />
             <div>
               <strong>2. Profiel in klantendossier VDAB volledig aanvullen</strong>
               <p>Vermeld duidelijk je profiel als pas afgestudeerde in <em>Systeem- en Netwerkbeheer</em>, jouw leergierigheid en jouw extra behaalde <em>Google AI Certificate</em>.</p>
             </div>
           </label>
 
-          <label class="task-item">
-            <input type="checkbox" onchange="updateProgress()" />
+          <label class="task-item done">
+            <input type="checkbox" checked onchange="updateProgress()" />
             <div>
               <strong>3. Minstens 3 realistische startersvacatures opladen</strong>
               <p>Kies 'Delen met VDAB' en geef de PDF's deze exacte namen:
@@ -628,8 +628,8 @@
             </div>
           </label>
 
-          <label class="task-item">
-            <input type="checkbox" onchange="updateProgress()" />
+          <label class="task-item done">
+            <input type="checkbox" checked onchange="updateProgress()" />
             <div>
               <strong>4. Screenshot studiepunten uploaden</strong>
               <p>Via 'Mijn burgerprofiel' &rarr; 'Uw gegevens' &rarr; 'Onderwijs en vorming' (ook bij leeg scherm). Bestandsnaam: <span class="code-tag">OKOT_Studiepunten</span></p>
@@ -750,6 +750,9 @@
       document.getElementById('progressBar').style.width = pct + '%';
       document.getElementById('progressText').textContent = pct + '% VOLTOOID';
     }
+
+    // Ensure initial state reflects checked boxes on load
+    updateProgress();
 
     // Interview Simulator Questions
     const qaList = [
